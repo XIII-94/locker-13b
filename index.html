@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Шкафчик № 13Б — Director's Cut v4.2</title>
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/themes.css" />
+  <!-- Опциональный VK Bridge (безопасно игнорируется вне ВК) -->
+  <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js" defer></script>
+</head>
+<body class="theme-corridor">
+  <div id="game-viewport">
+    <!-- Титульный экран -->
+    <div id="title-screen">
+      <div class="title-card">
+        <div class="title-top-row">
+          <div class="title-eyebrow" data-i18n="eyebrow">DIRECTOR'S CUT • v4.2</div>
+          <button id="btn-lang" class="lang-btn" title="RU / EN">RU</button>
+        </div>
+        <h1 data-i18n="game_title">Шкафчик № 13Б</h1>
+        <p class="title-sub" data-i18n="game_sub">«Не оставайся в школе после пяти. И никогда не переворачивай чужие снимки.»</p>
+        <div class="title-actions">
+          <button id="btn-start-new" class="title-btn primary" data-i18n="start_new">Начать игру</button>
+          <button id="btn-continue" class="title-btn" hidden data-i18n="continue">Продолжить</button>
+          <button id="btn-gallery" class="title-btn">Галерея (0/7 • 0/13)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Карточка перехода между главами -->
+    <div id="chapter-card" hidden>
+      <div class="chapter-card-inner">
+        <div id="cc-eyebrow">ГЛАВА 1</div>
+        <h2 id="cc-title">Снимок на память</h2>
+      </div>
+    </div>
+
+    <!-- Вспышка молнии / камеры -->
+    <div id="flash-overlay" hidden></div>
+
+    <!-- Тост получения улики -->
+    <div id="clue-toast" hidden></div>
+
+    <!-- Слой фона, портрета и хотспотов -->
+    <div id="scene-bg"></div>
+    <img id="character-portrait" alt="" hidden />
+    <div id="hotspot-layer" hidden></div>
+
+    <!-- Верхний HUD -->
+    <header id="hud" hidden>
+      <div class="hud-left">
+        <div id="chapter-badge">Глава 1</div>
+        <div id="objective-badge">Цель: Осмотреть шкафчик 13Б</div>
+      </div>
+      <div id="panic-meter"><span data-i18n="panic">Паника</span>: <span id="panic-value">0%</span></div>
+      <div class="hud-actions">
+        <button id="btn-polaroid" title="Полароид">📷</button>
+        <button id="btn-sound" title="Звук">🔊</button>
+        <button id="btn-inventory">Улики (0)</button>
+        <button id="btn-menu" data-i18n="menu">Меню</button>
+      </div>
+    </header>
+
+    <!-- Диалоговое окно -->
+    <section id="dialogue-box" hidden>
+      <div id="speaker-name"></div>
+      <p id="dialogue-text"></p>
+      <div id="choices-container"></div>
+    </section>
+
+    <!-- Слой мини-игр (z-index: 20) -->
+    <div id="modal-overlay" hidden></div>
+
+    <!-- Слой Инвентаря, Полароида и Меню (z-index: 25) -->
+    <div id="drawer-overlay" hidden></div>
+
+    <!-- Слой Панической атаки (z-index: 40) -->
+    <div id="panic-overlay" hidden></div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

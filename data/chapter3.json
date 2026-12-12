@@ -1,0 +1,165 @@
+{
+  "chapter": 3,
+  "title": "Третий ряд, партер",
+  "startNode": "vent_escape",
+  "nodes": {
+    "vent_escape": {
+      "bg": "auditorium.webp",
+      "theme": "auditorium",
+      "sfx": "metal_clank",
+      "speaker": "Макс",
+      "portrait": "max.webp",
+      "text": "Вентиляционная решетка с грохотом вылетела внутрь. Я вывалился на пыльный ковролин, судорожно глотая воздух. Вокруг тянулись темные ряды бархатных кресел — я попал в школьный актовый зал.",
+      "choices": [
+        {
+          "label": "Подняться и посмотреть на сцену",
+          "next": "stage_figure"
+        }
+      ]
+    },
+    "stage_figure": {
+      "bg": "auditorium.webp",
+      "sfx": "heartbeat_fast",
+      "effects": {
+        "panic": 10
+      },
+      "speaker": "Макс",
+      "portrait": "max.webp",
+      "text": "Над пустой деревянной сценой горел один-единственный холодный прожектор. И в самом центре круга света, спиной к залу, неподвижно стоял кто-то высокий… в синей куртке с белой полосой на рукаве.",
+      "choices": [
+        {
+          "label": "Тихо прокрасться вдоль третьего ряда",
+          "next": "false_alarm_drop"
+        },
+        {
+          "label": "Крикнуть: «Хватит этих игр! Кто ты?!»",
+          "effects": {
+            "panic": 5
+          },
+          "next": "false_alarm_drop"
+        }
+      ]
+    },
+    "false_alarm_drop": {
+      "bg": "auditorium.webp",
+      "sfx": "rope_snap_thud",
+      "effects": {
+        "panic": 15
+      },
+      "speaker": null,
+      "text": "СВИСТ! Сверху оборвался страховочный трос, и фигура с глухим стуком рухнула вперед прямо на край сцены! Я перемахнул через спинку кресла — и застыл. На досках, раскинув пластиковые руки, лежал театральный манекен из драмкружка.",
+      "choices": [
+        {
+          "label": "Выдохнуть и осмотреть актовый зал",
+          "next": "auditorium_explore"
+        }
+      ]
+    },
+    "auditorium_explore": {
+      "type": "explore",
+      "bg": "auditorium.webp",
+      "theme": "auditorium",
+      "text": "Дверь в подвал находится за кулисами, но там сплошная темнота. Осмотри зал и включи софиты на пульте осветителя.",
+      "hotspots": [
+        {
+          "label": "Манекен на сцене",
+          "x": 50,
+          "y": 54,
+          "visitedFlag": "seen_mannequin",
+          "effects": {
+            "setFlag": {
+              "seen_mannequin": true
+            }
+          },
+          "next": "spot_mannequin"
+        },
+        {
+          "label": "Старая афиша 1994",
+          "x": 20,
+          "y": 42,
+          "visitedFlag": "seen_poster",
+          "effects": {
+            "setFlag": {
+              "seen_poster": true
+            }
+          },
+          "next": "spot_poster"
+        },
+        {
+          "label": "Пульт осветителя",
+          "x": 82,
+          "y": 38,
+          "next": "spotlight_puzzle"
+        }
+      ]
+    },
+    "spot_mannequin": {
+      "bg": "auditorium.webp",
+      "speaker": "Макс",
+      "portrait": "max.webp",
+      "text": "На воротнике куртки манекена приколот старый значок драмкружка с инициалами «Т. М. — 1994». Куртка почти точная копия моей, только ткань пахнет старым подвалом.",
+      "choices": [
+        {
+          "label": "Вернуться к осмотру зала",
+          "next": "auditorium_explore"
+        }
+      ]
+    },
+    "spot_poster": {
+      "bg": "auditorium.webp",
+      "speaker": "Макс",
+      "portrait": "max.webp",
+      "text": "На выцветшей афише 1994 года карандашом начерчена схема проводки: «А меняет первые два луча, Б — вторые два, а В переключает крайние. Когда все три софита вспыхнут одновременно, сцену озарит правда».",
+      "choices": [
+        {
+          "label": "Вернуться к осмотру зала",
+          "next": "auditorium_explore"
+        }
+      ]
+    },
+    "spotlight_puzzle": {
+      "type": "puzzle",
+      "puzzleId": "auditorium_spotlights",
+      "onSuccess": "backstage_clear"
+    },
+    "backstage_clear": {
+      "bg": "auditorium.webp",
+      "sfx": "switch_heavy",
+      "effects": {
+        "panic": -10
+      },
+      "speaker": "Макс",
+      "portrait": "max.webp",
+      "text": "Софиты вспыхнули один за другим, выхватывая тучи пыли. Кулисы оказались пусты. Я быстро проскользнул в гримерку, где на столике лежал тяжелый ключ с биркой «АРХИВ» и старый кассетный диктофон.",
+      "choices": [
+        {
+          "label": "Забрать ключ и нажать PLAY на диктофоне",
+          "effects": {
+            "addItem": "archive_key",
+            "addItem2": "dictaphone"
+          },
+          "next": "dictaphone_found"
+        }
+      ]
+    },
+    "dictaphone_found": {
+      "bg": "auditorium.webp",
+      "sfx": "tape_hiss",
+      "effects": {
+        "panic": 20
+      },
+      "speaker": null,
+      "text": "Пленка зашипела: «…он снова открыл 13Б. Я спрятал ключ в гримерке. Не спускайся в архив один…» Вдруг голос стал ледяным и пугающе близким: «Поздно. Ты уже стоишь в третьем ряду. Не оборачивайся». Я перевернул диктофон — крышка отсека была открыта. Батареек внутри не было. А прямо за моей спиной медленно скрипнуло откидное кресло.",
+      "choices": [
+        {
+          "label": "Конец Главы 3 → Броситься к двери подвала",
+          "next": "to_ch4"
+        }
+      ]
+    },
+    "to_ch4": {
+      "type": "nextChapter",
+      "chapter": "biology"
+    }
+  }
+}

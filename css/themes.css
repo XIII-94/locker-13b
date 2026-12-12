@@ -1,0 +1,44 @@
+body.theme-corridor {
+  --accent: #63b3ed;
+  --panel-bg: rgba(10, 16, 24, 0.9);
+  --vignette: rgba(3, 8, 15, 0.76);
+}
+body.theme-darkroom {
+  --accent: #f87171;
+  --panel-bg: rgba(24, 8, 10, 0.9);
+  --panel-border: rgba(248, 113, 113, 0.35);
+  --vignette: rgba(45, 4, 6, 0.82);
+}
+body.theme-darkroom #scene-bg { animation: darkroomPulse 4.5s infinite ease-in-out; }
+@keyframes darkroomPulse {
+  0%, 100% { filter: brightness(0.95) contrast(1.05); }
+  50% { filter: brightness(1.08) contrast(1.12); }
+}
+body.theme-auditorium {
+  --accent: #d97757;
+  --panel-bg: rgba(15, 11, 16, 0.92);
+  --vignette: rgba(6, 3, 10, 0.85);
+}
+body.theme-archive {
+  --accent: #d69e2e;
+  --panel-bg: rgba(16, 17, 13, 0.92);
+  --panel-border: rgba(214, 158, 46, 0.3);
+  --vignette: rgba(8, 10, 6, 0.84);
+}
+body.theme-office {
+  --accent: #90cdf4;
+  --panel-bg: rgba(11, 15, 22, 0.92);
+  --vignette: rgba(4, 8, 16, 0.8);
+}
+body.panic-high #scene-bg::after {
+  background: radial-gradient(circle at center, transparent 22%, rgba(90, 5, 10, 0.88) 100%);
+}
+body.panic-high #dialogue-box {
+  animation: subtleShake 0.35s infinite;
+  border-color: rgba(229, 72, 77, 0.65);
+}
+@keyframes subtleShake {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  25% { transform: translateX(calc(-50% - 1.5px)) translateY(0.5px); }
+  75% { transform: translateX(calc(-50% + 1.5px)) translateY(-0.5px); }
+}

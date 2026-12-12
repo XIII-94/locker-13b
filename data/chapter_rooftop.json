@@ -1,0 +1,105 @@
+{
+  "chapter": "rooftop",
+  "title": "Сигнал 1994",
+  "startNode": "roof_enter",
+  "nodes": {
+    "roof_enter": {
+      "bg": "rooftop.webp",
+      "theme": "office",
+      "sfx": "door_bang",
+      "speaker": "Макс",
+      "portrait": "max.webp",
+      "text": "Ледяной ливень сразу вымочил куртку до нитки. Над крышей гудит ржавая радиовышка с красным маячком, а дверь технической будки приоткрыта — внутри мерцает зеленая шкала старого передатчика.",
+      "choices": [
+        {
+          "label": "Осмотреть крышу",
+          "next": "roof_explore"
+        }
+      ]
+    },
+    "roof_explore": {
+      "type": "explore",
+      "bg": "rooftop.webp",
+      "speaker": "Макс",
+      "text": "Гроза усиливается. Нужно добраться до передатчика в будке, пока молния не вырубила щиток.",
+      "hotspots": [
+        {
+          "id": "shed",
+          "x": 76,
+          "y": 58,
+          "label": "Техническая будка (передатчик)",
+          "next": "roof_radio_intro"
+        },
+        {
+          "id": "tower",
+          "x": 22,
+          "y": 40,
+          "label": "Радиовышка с маячком",
+          "next": "roof_tower"
+        }
+      ]
+    },
+    "roof_tower": {
+      "bg": "rooftop.webp",
+      "sfx": "metal_clank",
+      "effects": {
+        "addItem": "radio_tape"
+      },
+      "speaker": "Макс",
+      "portrait": "max.webp",
+      "text": "У основания вышки в мокром зип-пакете примотана кассета с надписью «ТОБИАС 94.1». На ней записана несущая частота, способная заглушить аномалию шкафчика.",
+      "choices": [
+        {
+          "label": "Вернуться к будке",
+          "next": "roof_explore"
+        }
+      ]
+    },
+    "roof_radio_intro": {
+      "bg": "rooftop.webp",
+      "sfx": "tape_hiss",
+      "speaker": "Мистер Кларк",
+      "portrait": "clark.webp",
+      "text": "Из шипящего динамика прорывается голос Кларка: «Макс?! Если ты на крыше — торопись! Разряды бьют каждые двадцать секунд. Лови волну 94.1, пока передатчик не сгорел!»",
+      "choices": [
+        {
+          "label": "Настроить радиопередатчик (Таймер 20 сек)",
+          "next": "roof_puzzle"
+        },
+        {
+          "label": "Отойти и осмотреть вышку",
+          "next": "roof_explore"
+        }
+      ]
+    },
+    "roof_puzzle": {
+      "type": "puzzle",
+      "puzzleId": "radio_tuner",
+      "onSuccess": "roof_signal_sent",
+      "onCancel": "roof_explore"
+    },
+    "roof_signal_sent": {
+      "bg": "rooftop.webp",
+      "sfx": "unlock",
+      "effects": {
+        "setFlag": {
+          "roof_signal_active": true
+        },
+        "panic": -20
+      },
+      "speaker": "Мистер Кларк",
+      "portrait": "clark.webp",
+      "text": "«Есть! Ты поймал чистый эфир 94.1! Магнитные замки на первом этаже дрогнули — беги к шкафчику 13Б прямо сейчас, пока передатчик держит помеху!»",
+      "choices": [
+        {
+          "label": "Спуститься в обесточенный коридор (Финал)",
+          "next": "to_finale"
+        }
+      ]
+    },
+    "to_finale": {
+      "type": "nextChapter",
+      "chapter": "5"
+    }
+  }
+}

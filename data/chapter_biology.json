@@ -1,0 +1,113 @@
+{
+  "chapter": "biology",
+  "title": "Кабинет биологии",
+  "startNode": "bio_enter",
+  "nodes": {
+    "bio_enter": {
+      "bg": "biology.webp",
+      "theme": "corridor",
+      "sfx": "tape_hiss",
+      "speaker": "Макс",
+      "portrait": "max.webp",
+      "text": "В кабинете биологии гудит старый диапроектор. Его бледный луч упирается в свернутый наполовину экран, а в углу неподвижно скалится учебный скелет.",
+      "choices": [
+        {
+          "label": "Осмотреть кабинет",
+          "next": "bio_explore"
+        }
+      ]
+    },
+    "bio_explore": {
+      "type": "explore",
+      "bg": "biology.webp",
+      "speaker": "Макс",
+      "text": "В карусели проектора перепутаны слайды, а кадр на экране размыт.",
+      "hotspots": [
+        {
+          "id": "projector",
+          "x": 43,
+          "y": 62,
+          "label": "Старый диапроектор",
+          "next": "bio_puzzle"
+        },
+        {
+          "id": "skeleton",
+          "x": 77,
+          "y": 54,
+          "label": "Скелет в углу",
+          "next": "bio_skeleton"
+        },
+        {
+          "id": "jars",
+          "x": 93,
+          "y": 48,
+          "label": "Полка с банками",
+          "next": "bio_jars"
+        }
+      ]
+    },
+    "bio_skeleton": {
+      "bg": "biology.webp",
+      "sfx": "creak",
+      "effects": {
+        "panic": 10,
+        "setFlag": {
+          "bio_hint_seen": true
+        }
+      },
+      "speaker": "Макс",
+      "portrait": "max.webp",
+      "text": "На ребрах скелета висит бирка школьного фотокружка с загадкой: «Сначала ослепляет свет, за ним ложится силуэт. Потом захлопнется металл — и стерто то, что было мной».",
+      "choices": [
+        {
+          "label": "Отойти от скелета",
+          "next": "bio_explore"
+        }
+      ]
+    },
+    "bio_jars": {
+      "bg": "biology.webp",
+      "sfx": "click",
+      "effects": {
+        "addItem": "slide_1994"
+      },
+      "speaker": null,
+      "text": "За пыльной банкой с формалином спрятан тонкий стеклянный диапозитив в картонной рамке. На рамке штамп: «13Б — 94.1».",
+      "choices": [
+        {
+          "label": "Вернуться к осмотру",
+          "next": "bio_explore"
+        }
+      ]
+    },
+    "bio_puzzle": {
+      "type": "puzzle",
+      "puzzleId": "slide_projector",
+      "onSuccess": "bio_reveal",
+      "onCancel": "bio_explore"
+    },
+    "bio_reveal": {
+      "bg": "biology.webp",
+      "sfx": "flash_burst",
+      "effects": {
+        "setFlag": {
+          "saw_projector_truth": true
+        },
+        "panic": 15
+      },
+      "speaker": "Макс",
+      "portrait": "max.webp",
+      "text": "Слайды щелкнули один за другим. На экране проступил школьный коридор 1994 года: Тобиас держит Полароид, а на крыше школы за окном мигает красный маячок радиовышки. Внизу подпись: «ЧАСТОТА СБРОСА — 94.1 МГц».",
+      "choices": [
+        {
+          "label": "Спуститься в подвальный архив",
+          "next": "to_archive"
+        }
+      ]
+    },
+    "to_archive": {
+      "type": "nextChapter",
+      "chapter": "4"
+    }
+  }
+}

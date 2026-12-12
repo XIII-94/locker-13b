@@ -1,0 +1,93 @@
+{
+  "polaroid_1": {
+    "title": "Полароид из шкафчика 13Б",
+    "title_en": "Polaroid from Locker 13B",
+    "desc": "Пустой коридор и фигура в моей синей куртке. На обороте: «НЕ ОБОРАЧИВАЙСЯ».",
+    "desc_en": "An empty hallway and a figure in my blue jacket. On the back: 'DON'T TURN AROUND'.",
+    "img": "./assets/items/polaroid_1.webp"
+  },
+  "wet_photo": {
+    "title": "Мокрый снимок (Красная комната)",
+    "title_en": "Wet Photo (Darkroom)",
+    "desc": "Снято изнутри шкафчика через вентиляционные прорези. В углу дата: 13.94.",
+    "desc_en": "Taken from inside a locker through vent slits. Date in the corner: 13.94.",
+    "img": "./assets/items/wet_photo.webp"
+  },
+  "lisa_note": {
+    "title": "Записка Лизы",
+    "title_en": "Lisa's Note",
+    "desc": "«Макс, ушла домой в 16:30, карту доступа оставила в шкафу. — Л.»",
+    "desc_en": "'Max, went home at 4:30 PM, left the access card in the cabinet. — L.'",
+    "img": "./assets/items/lisa_note.webp"
+  },
+  "access_card": {
+    "title": "Карта доступа",
+    "title_en": "Access Card",
+    "desc": "Пластиковая карта Лизы. Подойдет и как отвертка для старой вентиляции.",
+    "desc_en": "Lisa's plastic badge. Works as a makeshift screwdriver for old vents.",
+    "img": "./assets/items/access_card.webp"
+  },
+  "clark_report": {
+    "title": "Полицейский отчет 1994",
+    "title_en": "1994 Police Report",
+    "desc": "Дело о пропаже Тобиаса М. Мистер Кларк — его старший брат, охраняющий шкафчик 13Б уже 30 лет.",
+    "desc_en": "Missing student file: Tobias M. Mr. Clark is his older brother, guarding Locker 13B for 30 years.",
+    "img": "./assets/items/clark_report.webp"
+  },
+  "library_card": {
+    "title": "Формуляр Тобиаса М.",
+    "title_en": "Tobias M.'s Library Card",
+    "desc": "Книга по проявке серебряных пластин не возвращена с 10.12.1994.",
+    "desc_en": "Book on silver plate photography overdue since 10.12.1994.",
+    "img": "./assets/items/library_card.svg"
+  },
+  "librarian_diary": {
+    "title": "Журнал дежурств библиотеки",
+    "title_en": "Librarian's Duty Log",
+    "desc": "Запись о «мальчике в синей куртке», которого видели сразу в двух местах.",
+    "desc_en": "Entry about 'the boy in the blue jacket' spotted in two places at once.",
+    "img": "./assets/items/librarian_diary.svg"
+  },
+  "archive_key": {
+    "title": "Ключ «АРХИВ»",
+    "title_en": "'ARCHIVE' Key",
+    "desc": "Тяжелый ключ от металлической двери подвала из гримерки актового зала.",
+    "desc_en": "Heavy iron key to the basement door found in the dressing room.",
+    "img": "./assets/items/archive_key.webp"
+  },
+  "dictaphone": {
+    "title": "Диктофон без батареек",
+    "title_en": "Battery-less Dictaphone",
+    "desc": "Крышка отсека пуста, но пленка всё равно проигрывала чей-то шепот.",
+    "desc_en": "Battery slot is empty, yet the tape still played a warning whisper.",
+    "img": "./assets/items/dictaphone.webp"
+  },
+  "slide_1994": {
+    "title": "Диапозитив «13Б»",
+    "title_en": "Slide '13B — 94.1'",
+    "desc": "Старый стеклянный слайд из кабинета биологии с частотой сброса 94.1 МГц.",
+    "desc_en": "Old 35mm slide from the biology lab showing reset frequency 94.1 MHz.",
+    "img": "./assets/items/slide_1994.svg"
+  },
+  "photo_1994": {
+    "title": "Вырезка из альбома 1994",
+    "title_en": "1994 Yearbook Photo",
+    "desc": "Мое собственное лицо на снимке тридцатилетней давности. Ключ к разрыву петли.",
+    "desc_en": "My own face on a 30-year-old yearbook photo. Key to breaking the loop.",
+    "img": "./assets/items/photo_1994.webp"
+  },
+  "master_key": {
+    "title": "Мастер-ключ школы",
+    "title_en": "School Master Key",
+    "desc": "Открывает главный выход даже после блокировки магнитных замков.",
+    "desc_en": "Unlocks the main exit even after magnetic locks engage.",
+    "img": "./assets/items/master_key.webp"
+  },
+  "radio_tape": {
+    "title": "Кассета с крыши",
+    "title_en": "Rooftop Cassette",
+    "desc": "Запись несущей волны 94.1 МГц, способной заглушить аномалию шкафчика 13Б.",
+    "desc_en": "Carrier wave 94.1 MHz capable of jamming Locker 13B's anomaly.",
+    "img": "./assets/items/radio_tape.svg"
+  }
+}

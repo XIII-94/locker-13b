@@ -1,0 +1,137 @@
+{
+  "chapter": "library",
+  "title": "Ночная библиотека",
+  "startNode": "lib_enter",
+  "nodes": {
+    "lib_enter": {
+      "bg": "library.webp",
+      "theme": "archive",
+      "sfx": "creak",
+      "speaker": "Макс",
+      "portrait": "max.webp",
+      "text": "Тяжелая дубовая дверь библиотеки поддалась без скрипа. Внутри пахло старым клеем и озоном. На дальнем столе горела зеленая лампа — кто-то был здесь буквально минуту назад.",
+      "choices": [
+        {
+          "label": "Осмотреть читальный зал",
+          "next": "lib_explore"
+        }
+      ]
+    },
+    "lib_explore": {
+      "type": "explore",
+      "bg": "library.webp",
+      "speaker": "Макс",
+      "text": "Нужно проверить картотеку и стол под лампой, пока шаги в коридоре не вернулись.",
+      "hotspots": [
+        {
+          "id": "catalog",
+          "x": 14,
+          "y": 72,
+          "label": "Открытый ящик картотеки",
+          "next": "lib_catalog"
+        },
+        {
+          "id": "desk",
+          "x": 62,
+          "y": 68,
+          "label": "Стол с зеленой лампой",
+          "next": "lib_desk"
+        },
+        {
+          "id": "aisle",
+          "x": 38,
+          "y": 48,
+          "label": "Темный проход между стеллажами",
+          "next": "lib_aisle"
+        }
+      ]
+    },
+    "lib_catalog": {
+      "bg": "library.webp",
+      "sfx": "click",
+      "effects": {
+        "addItem": "library_card",
+        "setFlag": {
+          "lib_checked_catalog": true
+        }
+      },
+      "speaker": null,
+      "text": "Из ящика на букву «М» торчит пожелтевший формуляр: «Мерсер, Тобиас. Книга: Оптика и проявка серебряных пластин. Не возвращена с 10.12.1994». На обороте карандашом: «Ключ от кабинета биологии спрятан за кулисами актового зала».",
+      "choices": [
+        {
+          "label": "Вернуться к осмотру",
+          "next": "lib_explore"
+        }
+      ]
+    },
+    "lib_desk": {
+      "bg": "library.webp",
+      "sfx": "click",
+      "effects": {
+        "addItem": "librarian_diary",
+        "setFlag": {
+          "lib_checked_desk": true
+        }
+      },
+      "speaker": "Макс",
+      "portrait": "max.webp",
+      "text": "Под лампой лежит журнал дежурств за декабрь 1994-го. Последняя запись сделана дрожащим почерком: «Мальчик в синей куртке снова стоит у картотеки после закрытия. Не оборачивается. Я видела его в фотолаборатории час назад… Оно не уходит!!!»",
+      "choices": [
+        {
+          "label": "Вернуться к осмотру",
+          "next": "lib_explore"
+        }
+      ]
+    },
+    "lib_aisle": {
+      "bg": "library.webp",
+      "sfx": "heartbeat_fast",
+      "effects": {
+        "panic": 15
+      },
+      "speaker": "Макс",
+      "portrait": "max.webp",
+      "text": "В глубине прохода между стеллажами стоит кто-то моего роста. Лестница на рельсах со скрипом катится в мою сторону — и силуэт делает шаг вперед.",
+      "choices": [
+        {
+          "label": "Затаиться за стеллажом с энциклопедиями",
+          "next": "lib_hide"
+        },
+        {
+          "label": "Рвануть к боковой двери в Актовый зал",
+          "effects": {
+            "panic": 10
+          },
+          "next": "to_auditorium"
+        }
+      ]
+    },
+    "lib_hide": {
+      "bg": "library.webp",
+      "sfx": "creak",
+      "effects": {
+        "panic": -5,
+        "setFlag": {
+          "lib_survived_stalker": true
+        }
+      },
+      "speaker": "Макс",
+      "portrait": "max.webp",
+      "text": "Я зажимаю рот ладонью. Мимо проплывает запах фотохимии и холодного дождя. Щелчок затвора — и шаги стихают. На полу остается свежий снимок пустой сцены Актового зала.",
+      "choices": [
+        {
+          "label": "Выскользнуть через боковую дверь в Актовый зал",
+          "next": "to_auditorium"
+        },
+        {
+          "label": "Еще раз осмотреть библиотеку",
+          "next": "lib_explore"
+        }
+      ]
+    },
+    "to_auditorium": {
+      "type": "nextChapter",
+      "chapter": "3"
+    }
+  }
+}
