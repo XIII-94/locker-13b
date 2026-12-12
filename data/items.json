@@ -39,14 +39,14 @@
     "title_en": "Tobias M.'s Library Card",
     "desc": "Книга по проявке серебряных пластин не возвращена с 10.12.1994.",
     "desc_en": "Book on silver plate photography overdue since 10.12.1994.",
-    "img": "./assets/items/library_card.svg"
+    "img": "./assets/items/library_card.webp"
   },
   "librarian_diary": {
     "title": "Журнал дежурств библиотеки",
     "title_en": "Librarian's Duty Log",
     "desc": "Запись о «мальчике в синей куртке», которого видели сразу в двух местах.",
     "desc_en": "Entry about 'the boy in the blue jacket' spotted in two places at once.",
-    "img": "./assets/items/librarian_diary.svg"
+    "img": "./assets/items/librarian_diary.webp"
   },
   "archive_key": {
     "title": "Ключ «АРХИВ»",
@@ -67,7 +67,7 @@
     "title_en": "Slide '13B — 94.1'",
     "desc": "Старый стеклянный слайд из кабинета биологии с частотой сброса 94.1 МГц.",
     "desc_en": "Old 35mm slide from the biology lab showing reset frequency 94.1 MHz.",
-    "img": "./assets/items/slide_1994.svg"
+    "img": "./assets/items/slide_1994.webp"
   },
   "photo_1994": {
     "title": "Вырезка из альбома 1994",
@@ -88,6 +88,6 @@
     "title_en": "Rooftop Cassette",
     "desc": "Запись несущей волны 94.1 МГц, способной заглушить аномалию шкафчика 13Б.",
     "desc_en": "Carrier wave 94.1 MHz capable of jamming Locker 13B's anomaly.",
-    "img": "./assets/items/radio_tape.svg"
+    "img": "./assets/items/radio_tape.webp"
   }
 }

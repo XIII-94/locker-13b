@@ -29,9 +29,9 @@ const POLAROID_STAGES = {
   'office': { img: './assets/items/clark_report.webp', caption: 'Архив • 10.12.1994', back: '«ТОБИАС НЕ ВЫШЕЛ ИЗ 13Б»' },
   'library': { img: './assets/items/polaroid_1.webp', caption: 'Библиотека • Силуэт ближе', back: '«ШАГИ ЗА СТЕЛЛАЖОМ — ТВОИ»' },
   '3': { img: './assets/items/polaroid_1.webp', caption: 'Актовый зал • 3-й ряд', back: '«ПОСМОТРИ НА СЦЕНУ»' },
-  'biology': { img: './assets/items/slide_1994.svg', caption: 'Биология • 94.1 МГц', back: '«СВЕТ → ТЕНЬ → МЕТАЛЛ → ПУСТОТА»' },
+  'biology': { img: './assets/items/slide_1994.webp', caption: 'Биология • 94.1 МГц', back: '«СВЕТ → ТЕНЬ → МЕТАЛЛ → ПУСТОТА»' },
   '4': { img: './assets/items/photo_1994.webp', caption: 'Архив • 1994', back: '«ТВОЕ ЛИЦО В АЛЬБОМЕ 1994»' },
-  'rooftop': { img: './assets/items/radio_tape.svg', caption: 'Крыша • Гроза', back: '«ЧАСТОТА СБРОСА: 94.1 МГц»' },
+  'rooftop': { img: './assets/items/radio_tape.webp', caption: 'Крыша • Гроза', back: '«ЧАСТОТА СБРОСА: 94.1 МГц»' },
   '5': { img: './assets/items/polaroid_1.webp', caption: 'Шкафчик 13Б • Финал', back: '«ЗАТВОР ЩЕЛКНЕТ ПОСЛЕДНИЙ РАЗ»' }
 };
 
