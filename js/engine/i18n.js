@@ -2,7 +2,7 @@ const LANG_KEY = 'locker13b_lang_v4';
 
 const DICT = {
   ru: {
-    eyebrow: "DIRECTOR'S CUT • v5.0",
+    eyebrow: "DIRECTOR'S CUT • v5.1",
     game_title: 'Шкафчик № 13Б',
     game_sub: '«Не оставайся в школе после пяти. И никогда не переворачивай чужие снимки.»',
     start_new: 'Начать игру',
@@ -22,6 +22,8 @@ const DICT = {
     panic_succumb: 'Поддаться панике (Открыть концовку 7/7 «Срыв»)',
     polaroid_hint: 'Нажми на снимок, чтобы перевернуть его',
     close: 'Закрыть',
+    log_title: 'История диалогов',
+    log_empty: 'История пока пуста.',
     gallery_title: 'Галерея прохождения',
     endings_sec: (n) => `Концовки (${n}/7)`,
     clues_sec: (n) => `Найденные улики (${n}/13)`,
@@ -41,7 +43,7 @@ const DICT = {
     }
   },
   en: {
-    eyebrow: "DIRECTOR'S CUT • v5.0",
+    eyebrow: "DIRECTOR'S CUT • v5.1",
     game_title: 'Locker #13B',
     game_sub: '"Never stay at school past five. And never flip someone else\'s Polaroid."',
     start_new: 'New Game',
@@ -61,6 +63,8 @@ const DICT = {
     panic_succumb: 'Give in to panic (Unlock Ending 7/7 "Breakdown")',
     polaroid_hint: 'Click the Polaroid to flip it over',
     close: 'Close',
+    log_title: 'Dialogue Log',
+    log_empty: 'No dialogue history yet.',
     gallery_title: 'Progress Gallery',
     endings_sec: (n) => `Endings (${n}/7)`,
     clues_sec: (n) => `Discovered Clues (${n}/13)`,

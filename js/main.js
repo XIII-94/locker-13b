@@ -10,6 +10,7 @@ let itemsDB = {};
 let typewriterTimer = null;
 let finishTypingFn = null;
 let toastTimer = null;
+let dialogueLog = [];
 
 const CHAPTER_LABELS = {
   '1': 'Глава 1: Коридор',
@@ -49,6 +50,7 @@ const el = {
   chapter: document.getElementById('chapter-badge'),
   objective: document.getElementById('objective-badge'),
   panic: document.getElementById('panic-value'),
+  btnLog: document.getElementById('btn-log'),
   btnPolaroid: document.getElementById('btn-polaroid'),
   btnSound: document.getElementById('btn-sound'),
   btnInv: document.getElementById('btn-inventory'),
@@ -122,7 +124,7 @@ const ui = {
     el.objective.textContent = I18n.t('objective_prefix') + I18n.objective(state.chapter);
     el.panic.textContent = `${state.panic}%`;
     el.btnInv.textContent = I18n.t('clues_btn', state.inventory.length);
-    document.body.classList.toggle('high-panic', state.panic >= 60);
+    document.body.classList.toggle('panic-high', state.panic >= 60);
   },
 
   checkPanicAttack(state) {
@@ -184,16 +186,24 @@ const ui = {
     el.hotspots.hidden = true;
     el.speaker.textContent = node.speaker || '';
     el.choices.innerHTML = '';
+    if (node.text) {
+      const last = dialogueLog[dialogueLog.length - 1];
+      if (!last || last.text !== node.text) {
+        dialogueLog.push({ speaker: node.speaker || '', text: node.text });
+        if (dialogueLog.length > 25) dialogueLog.shift();
+      }
+    }
     this.typeText(node.text || '', () => {
       choices.forEach((choice, idx) => {
         const btn = document.createElement('button');
         btn.className = 'choice-btn';
+        const keyHint = `<span class="kbd-hint">[${idx + 1}]</span>`;
         const isGlitched = gameState.panic >= 85 && idx === 0 && choices.length > 1;
         if (isGlitched) {
           btn.classList.add('choice-glitch');
-          btn.innerHTML = `<span class="panic-tag">[${I18n.t('panic').toUpperCase()}]</span>${choice.label}`;
+          btn.innerHTML = `${keyHint}<span class="panic-tag">[${I18n.t('panic').toUpperCase()}]</span>${choice.label}`;
         } else {
-          btn.textContent = choice.label;
+          btn.innerHTML = `${keyHint}${choice.label}`;
         }
         btn.onclick = () => { audio.play('click'); onChoose(choice); };
         el.choices.appendChild(btn);
@@ -209,10 +219,11 @@ const ui = {
     el.hotspots.hidden = false;
     hotspots.forEach((hs) => {
       const btn = document.createElement('button');
-      btn.className = 'hotspot-btn';
+      const visited = hs.visitedFlag && gameState.flags[hs.visitedFlag];
+      btn.className = visited ? 'hotspot-btn is-visited' : 'hotspot-btn';
       btn.style.left = `${hs.x}%`;
       btn.style.top = `${hs.y}%`;
-      btn.textContent = hs.label;
+      btn.textContent = visited ? `✓ ${hs.label}` : hs.label;
       btn.onclick = () => { audio.play('click'); onPick(hs); };
       el.hotspots.appendChild(btn);
     });
@@ -221,6 +232,7 @@ const ui = {
   restartGame() {
     puzzles.close();
     SaveManager.clear('auto');
+    dialogueLog = [];
     gameState.reset();
     el.hud.hidden = true;
     el.dialogueBox.hidden = true;
@@ -359,6 +371,43 @@ el.btnContinue.onclick = () => {
     runner.loadChapter(gameState.chapter, gameState.nodeId);
   }
 };
+
+
+el.btnLog.onclick = () => {
+  audio.play('click');
+  const html = dialogueLog.slice().reverse().map((entry) =>
+    `<div class="log-entry">${entry.speaker ? `<strong>${entry.speaker}</strong>` : ''}${entry.text}</div>`
+  ).join('') || `<p class="puzzle-hint">${I18n.t('log_empty')}</p>`;
+  openDrawer(`<h3>📜 ${I18n.t('log_title')}</h3><div style="max-height:54vh;overflow-y:auto;">${html}</div>`);
+};
+
+// Keyboard navigation (Space/Enter to skip/continue, 1-6 for choices, Escape for drawer)
+window.addEventListener('keydown', (e) => {
+  if (!el.drawer.hidden) {
+    if (e.key === 'Escape') el.drawer.hidden = true;
+    return;
+  }
+  if (!el.titleScreen.hidden || !el.modal.hidden || !el.panicOverlay.hidden) return;
+  if (e.key === ' ' || e.key === 'Enter') {
+    if (finishTypingFn) {
+      e.preventDefault();
+      finishTypingFn();
+    } else {
+      const btns = el.choices.querySelectorAll('.choice-btn');
+      if (btns.length === 1) {
+        e.preventDefault();
+        btns[0].click();
+      }
+    }
+  } else if (e.key >= '1' && e.key <= '6') {
+    const idx = Number(e.key) - 1;
+    const btns = el.choices.querySelectorAll('.choice-btn');
+    if (btns[idx]) {
+      e.preventDefault();
+      btns[idx].click();
+    }
+  }
+});
 
 // --- Bootstrap ---
 (async function boot() {
