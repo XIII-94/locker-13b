@@ -2,7 +2,7 @@ const LANG_KEY = 'locker13b_lang_v4';
 
 const DICT = {
   ru: {
-    eyebrow: "DIRECTOR'S CUT • v5.1",
+    eyebrow: "DIRECTOR'S CUT • v5.2",
     game_title: 'Шкафчик № 13Б',
     game_sub: '«Не оставайся в школе после пяти. И никогда не переворачивай чужие снимки.»',
     start_new: 'Начать игру',
@@ -43,7 +43,7 @@ const DICT = {
     }
   },
   en: {
-    eyebrow: "DIRECTOR'S CUT • v5.1",
+    eyebrow: "DIRECTOR'S CUT • v5.2",
     game_title: 'Locker #13B',
     game_sub: '"Never stay at school past five. And never flip someone else\'s Polaroid."',
     start_new: 'New Game',

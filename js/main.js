@@ -115,8 +115,20 @@ const ui = {
   setBackground(url) { el.bg.style.backgroundImage = `url('${url}')`; },
 
   setPortrait(url) {
-    if (url) { el.portrait.src = url; el.portrait.hidden = false; }
-    else { el.portrait.hidden = true; }
+    if (url) {
+      const changed = el.portrait.getAttribute('src') !== url || el.portrait.hidden;
+      el.portrait.classList.toggle('is-doppelganger', url.includes('doppelganger'));
+      if (changed) {
+        el.portrait.src = url;
+        el.portrait.hidden = false;
+        el.portrait.style.animation = 'none';
+        void el.portrait.offsetWidth;
+        el.portrait.style.animation = '';
+      }
+    } else {
+      el.portrait.hidden = true;
+      el.portrait.classList.remove('is-doppelganger');
+    }
   },
 
   updateHUD(state, chapterTitle = '') {
@@ -153,6 +165,7 @@ const ui = {
       puzzles.close();
       el.panicOverlay.hidden = true;
       MetaManager.unlockEnding('breakdown');
+      ui.setPortrait('./assets/portraits/doppelganger.webp');
       el.speaker.textContent = '';
       el.text.textContent = 'КОНЦОВКА 7/7 — «СРЫВ». Ноги подкосились, и я опустился на холодный кафель, закрыв глаза руками. В темноте рядом щелкнул затвор Полароида. Когда я снова поднял взгляд, коридор был пуст — а моя синяя куртка уже удалялась к выходу.';
       el.choices.innerHTML = '';
@@ -319,7 +332,8 @@ function openGallery() {
   openDrawer(`
     <h3>${I18n.t('gallery_title')}</h3>
     <p style="margin:0 0 8px;font-weight:600;color:#7dd3fc;">${I18n.t('clues_sec', clues.length)} • ${I18n.t('endings_sec', unlocked.length)}</p>
-    <div style="max-height:52vh;overflow-y:auto;">${endingsHtml}</div>
+    <img class="gallery-lineup" src="./assets/bg/characters_lineup.webp" alt="Персонажи Шкафчик № 13Б" />
+    <div style="max-height:42vh;overflow-y:auto;">${endingsHtml}</div>
   `);
 }
 

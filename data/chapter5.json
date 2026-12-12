@@ -73,7 +73,8 @@
           "next": "restart"
         }
       ],
-      "unlockEnding": "false_escape"
+      "unlockEnding": "false_escape",
+      "portrait": "doppelganger.webp"
     },
     "ending_replacement": {
       "bg": "corridor.webp",
@@ -86,7 +87,8 @@
           "next": "restart"
         }
       ],
-      "unlockEnding": "replacement"
+      "unlockEnding": "replacement",
+      "portrait": "doppelganger.webp"
     },
     "ending_true": {
       "bg": "corridor.webp",
@@ -169,7 +171,8 @@
           "label": "Сжать в руках собранные улики и принять решение",
           "next": "final_corridor"
         }
-      ]
+      ],
+      "portrait": "doppelganger.webp"
     }
   }
 }

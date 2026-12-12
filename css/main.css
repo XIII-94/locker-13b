@@ -443,3 +443,60 @@ html, body {
   opacity: 0.65;
   margin-right: 6px;
 }
+
+/* === v5.2 Full-Body Character Sprites & Cast Lineup === */
+#character-portrait {
+  position: absolute;
+  bottom: 0;
+  right: 4%;
+  height: min(86dvh, 760px);
+  width: auto;
+  max-width: 52vw;
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.82));
+  transform-origin: bottom center;
+  animation: spriteEnter 0.28s ease-out;
+}
+@keyframes spriteEnter {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+#character-portrait.is-doppelganger {
+  filter: drop-shadow(0 0 24px rgba(229, 72, 77, 0.45)) contrast(1.08);
+  animation: spriteEnter 0.25s ease-out, doppelFlicker 3.2s infinite;
+}
+@keyframes doppelFlicker {
+  0%, 92%, 100% { opacity: 1; transform: translateX(0); }
+  94% { opacity: 0.72; transform: translateX(-3px); }
+  96% { opacity: 0.95; transform: translateX(2px); }
+  98% { opacity: 0.65; transform: translateX(-1px); }
+}
+
+.gallery-lineup {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--panel-border);
+  margin: 8px 0 12px;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  #character-portrait {
+    bottom: 76px;
+    right: 50%;
+    transform: translateX(50%);
+    height: min(68dvh, 520px);
+    max-width: 88vw;
+    animation: spriteEnterMobile 0.28s ease-out;
+  }
+  @keyframes spriteEnterMobile {
+    from { opacity: 0; transform: translate(50%, 12px); }
+    to { opacity: 1; transform: translate(50%, 0); }
+  }
+  #character-portrait.is-doppelganger {
+    animation: spriteEnterMobile 0.25s ease-out;
+  }
+}

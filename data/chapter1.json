@@ -243,7 +243,8 @@
           "label": "Конец Главы 1 → Глава 2: Красная комната",
           "next": "to_ch2"
         }
-      ]
+      ],
+      "portrait": "doppelganger.webp"
     },
     "to_ch2": {
       "type": "nextChapter",
